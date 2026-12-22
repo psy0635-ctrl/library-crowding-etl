@@ -1,5 +1,18 @@
 # T02 데이터 전처리 · T08 Excel 갱신
 
+## 후속 팀 프로젝트 · 도서관 혼잡도 안내 서비스
+
+이 저장소는 팀 통합 전 제가 작성한 초기 Excel 전처리·SQLite 갱신 모듈입니다.
+아래 기존 README는 초기 개발 당시의 실행 방법과 데이터 계약을 보존합니다.
+후속 팀 프로젝트에서는 공용 JSON ETL, 안전한 갱신 및 서버 버전 복구를 담당했습니다.
+
+- [#4 · Excel ETL 및 공용 JSON 안전 갱신](https://github.com/kangseok0427/library-congestion-service/pull/4)
+- [#20 · 로컬 JSON 버전 관리 및 장애 복구](https://github.com/kangseok0427/library-congestion-service/pull/20) · [당시 검증 기준 소스](https://github.com/kangseok0427/library-congestion-service/tree/928a337bfa2e9f84549df876156f931033bdfc75)
+- [#8 · Windows 업로더 구현](https://github.com/kangseok0427/library-congestion-service/pull/8)
+- [#21 · 설치형 도구 퇴역 및 서버 중심 전환](https://github.com/kangseok0427/library-congestion-service/pull/21)
+
+[공식 팀 저장소 develop](https://github.com/kangseok0427/library-congestion-service/tree/develop)에서 팀 서비스의 후속 구조를 확인할 수 있습니다.
+
 박수용 담당 작업. Python 3.11 이상. Linear 공통 데이터/API 규격 v1(2026-09-14)을 기준으로 구현한 독립 모듈입니다.
 T02=ADE-6, T08=ADE-12. 팀 저장소와 아직 연결하지 않았습니다.
 
