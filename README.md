@@ -1,10 +1,20 @@
-# T02 데이터 전처리 · T08 Excel 갱신
+# 도서관 혼잡도 안내 서비스 · Excel ETL
+
+이 저장소에는 도서관 출입 집계 Excel을 검증해 SQLite에 저장하고 JSON으로 내보내는 초기 개인 모듈(T02·T08)과, 후속 팀 프로젝트의 담당 기능을 소개하는 포트폴리오가 들어 있습니다.
+
+## 포트폴리오 열기
+
+**[포트폴리오 ZIP 다운로드](https://github.com/psy0635-ctrl/library-crowding-etl/archive/refs/heads/main.zip)**
+
+1. ZIP을 내려받고 **모두 압축 풀기**를 선택합니다. GitHub 저장소에서도 **Code → Download ZIP**으로 다운로드할 수 있습니다.
+2. 압축을 푼 폴더에서 `Library_Crowding_Portfolio/START-HERE.html`을 브라우저로 엽니다.
+3. 메뉴에서 프로젝트 안내, 기술 사례와 검증, 포트폴리오 원고와 면접 문구를 볼 수 있습니다.
+
+브라우저에서 포트폴리오를 읽는 데 Python 설치는 필요 없습니다. `Library_Crowding_Portfolio` 폴더 전체를 유지하면 CSS와 페이지 링크가 함께 열립니다. 다운로드 ZIP에는 초기 ETL 코드도 들어 있습니다. 코드를 실행하려면 [Windows에서 실행](#windows에서-실행)을 참고하세요.
 
 ## 후속 팀 프로젝트 · 도서관 혼잡도 안내 서비스
 
-이 저장소는 팀 통합 전 제가 작성한 초기 Excel 전처리·SQLite 갱신 모듈입니다.
-아래 기존 README는 초기 개발 당시의 실행 방법과 데이터 계약을 보존합니다.
-후속 팀 프로젝트에서는 공용 JSON ETL, 안전한 갱신 및 서버 버전 복구를 담당했습니다.
+후속 팀 프로젝트에서는 Excel을 공용 JSON으로 변환하는 ETL, 안전한 갱신 및 로컬 서버의 JSON 버전 관리를 담당했습니다.
 
 - [#4 · Excel ETL 및 공용 JSON 안전 갱신](https://github.com/kangseok0427/library-congestion-service/pull/4)
 - [#20 · 로컬 JSON 버전 관리 및 장애 복구](https://github.com/kangseok0427/library-congestion-service/pull/20) · [당시 검증 기준 소스](https://github.com/kangseok0427/library-congestion-service/tree/928a337bfa2e9f84549df876156f931033bdfc75)
@@ -14,19 +24,18 @@
 [공식 팀 저장소 develop](https://github.com/kangseok0427/library-congestion-service/tree/develop)에서 팀 서비스의 후속 구조를 확인할 수 있습니다.
 
 박수용 담당 작업. Python 3.11 이상. Linear 공통 데이터/API 규격 v1(2026-09-14)을 기준으로 구현한 독립 모듈입니다.
-T02=ADE-6, T08=ADE-12. 팀 저장소와 아직 연결하지 않았습니다.
+초기 모듈의 작업 번호는 T02(ADE-6)와 T08(ADE-12)입니다. 팀 통합 이후 구현은 위 팀 저장소에서 확인할 수 있습니다.
 
-## 현재 구현 범위
+## 초기 개인 모듈의 구현 범위
 
 - T02: 실제 XLSX 읽기, 요약행 제외, 08~23시 세로 변환, 공통 12개 필드 출력, 오류/중복 검증.
 - T08: XLSX 경로로 수동 갱신, SQLite 저장, 날짜·게이트 단위 교체, 기존 기간 유지, 반복 실행 중복 방지.
 - 재계산 함수를 연결하는 `rebuild` 인자와 결과를 함께 읽는 `read_current` 제공.
 - 통계(T03), 혼잡 판정(T04), 예측(LEAD), HTTP API(T06), 업로드 화면은 각 담당자 코드와 연결해야 합니다. 현재 해당 기능의 완성품이 아닙니다.
-- API 연결 검증 전이므로 T08 전체 완료 또는 Linear Done으로 판단하면 안 됩니다.
 
 ## Windows에서 실행
 
-ZIP 압축을 푼 뒤 `requirements.txt`가 보이는 `library_etl` 폴더를 VS Code로 엽니다.
+ZIP 압축을 푼 뒤 `requirements.txt`, `library_etl/`, `tests/`가 함께 있는 저장소 루트(`library-crowding-etl-main/`)를 VS Code로 엽니다.
 VS Code 메뉴의 터미널 → 새 터미널에서 다음 명령을 실행합니다. PowerShell 가상환경 활성화 없이 실행할 수 있습니다.
 
 ```powershell
@@ -70,7 +79,7 @@ py -3.11 -m venv .venv
 `report.json`과 SQLite 내부 상태는 진단/저장용입니다. 공통 API 응답으로 그대로 반환하는 규격이 아닙니다.
 월은 T03에서 date로부터 계산합니다. 표준 12개 필드에 임의로 month 같은 필드를 추가하지 않았습니다.
 
-## 실제 파일에서 확인한 사항
+## 초기 개발 당시 실제 파일로 확인한 사항
 
 검증 파일: 방문자수-20260910_114341.xlsx, 시트 Data.
 
@@ -146,11 +155,12 @@ SQLite 트랜잭션은 외부 부수효과까지 되돌릴 수 없습니다. 장
 
 ## 검증 기록
 
-Python 환경에서 14개 unittest 통과. 실제 파일 테스트 포함.
-같은 파일 두 번 갱신 후 29,376행 유지 및 내용 동일 확인.
-결측/음수/소수/수식/중복/잘못된 날짜·게이트 차단, 후속 계산 실패 시 롤백 확인.
-Windows 명령은 제공했으나 실제 Windows 환경 실행과 팀 API 통합은 아직 검증하지 않았습니다.
-원본 파일은 ZIP에 포함하지 않습니다. 실제 파일 테스트를 실행하려면 다음처럼 지정합니다.
+- Windows·Python 3.11에서 이 저장소의 기본 테스트를 실행해 13개 통과와 실제 XLSX 의존 테스트 1개 건너뜀을 확인했습니다.
+- 별도로 만든 합성 XLSX로 `preprocess`, `refresh`, `export` 명령을 실행해 같은 16개 레코드가 출력되는 것을 확인했습니다.
+- 초기 개발 당시에는 실제 XLSX를 포함해 14개 테스트가 통과했다고 기록했습니다. 같은 파일을 두 번 갱신한 뒤 29,376행과 내용이 유지됐습니다.
+- 후속 팀 서비스의 API와 운영 배포는 위 Windows 실행 확인의 범위 밖입니다.
+
+원본 XLSX는 ZIP에 포함되어 있지 않습니다. 기존 실제 파일 테스트는 위에 기록한 2026-09-10 워크북과 행 수를 기준으로 하므로, 해당 파일을 확보한 경우에 다음처럼 경로를 지정합니다.
 
 ```powershell
 $env:LIBRARY_SAMPLE_XLSX = "C:\data\방문자수-20260910_114341.xlsx"
