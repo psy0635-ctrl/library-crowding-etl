@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포트폴리오 원고와 면접 | 도서관 혼잡도 안내 서비스</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav aria-label="문서 이동"><a href="START-HERE.html">프로젝트 안내</a><a href="technical-case.html">기술 사례와 검증</a><a href="career-notes.html" aria-current="page">포트폴리오 원고와 면접</a></nav></header>
+<main><section class="intro"><h1>포트폴리오 원고와 면접</h1><p>지원서에 활용할 프로젝트 문구와 핵심 기술을 자신의 말로 설명하기 위한 연습 자료입니다.</p></section>
+
+<section><h2>포트폴리오 요약 문구</h2>
+<p class="note">도서관 혼잡도 안내 팀 프로젝트에서 Excel 출입 집계의 정규화·검증과 공용 JSON 갱신을 담당했습니다. 로컬 서버의 JSON 갱신이 중단돼도 기존 정상 데이터를 복구할 수 있도록 파일 잠금, 복구 기록, 정상 버전 보관·롤백을 구현했습니다.</p></section>
+
+<section><h2>이력서에 사용할 문구</h2>
+<ul><li><strong>백엔드</strong> · 로컬 JSON 갱신에 OS 파일 잠금과 복구 기록을 도입하고, 정상 버전 최대 4개 관리 및 롤백을 구현했습니다.</li>
+<li><strong>데이터 품질</strong> · Excel의 필수 열·날짜·출입구·집계 수치·중복을 검증하고, 날짜·출입구 단위 갱신으로 부분 집계의 완료 데이터 덮어쓰기를 차단했습니다.</li>
+<li><strong>검증</strong> · PR #20의 동일한 기존 테스트 102개를 합성 입력으로 재현해 Windows 71개 통과·31개 예상 건너뜀, WSL2 102개 통과를 확인했습니다.</li></ul></section>
+
+<section><h2>30초 소개</h2>
+<blockquote>과거 도서관 출입 기록으로 방문 참고 정보를 제공하는 팀 프로젝트에서 데이터 갱신을 담당했습니다. 먼저 Excel의 형식과 값을 검사하고 부분 집계가 기존 정상 데이터를 덮어쓰지 않게 했습니다. 또 갱신 도중 서버 프로세스가 멈춰도 정상 버전으로 복구할 수 있게 파일 잠금과 복구 기록을 적용했습니다. 이 동작을 고정 소스의 기존 테스트로 Windows와 WSL2에서 검증했습니다.</blockquote></section>
+
+<section><h2>처음 연습할 질문</h2>
+<details><summary>일부 집계가 들어오면 어떤 기준으로 처리했나요?</summary><p>같은 날짜와 출입구를 한 묶음으로 비교합니다. 기존 묶음이 완료 상태라면 수집 중인 부분 데이터가 그 묶음을 덮어쓰지 못하게 합니다.</p></details>
+<details><summary>파일 하나를 안전하게 교체해도 복구 기록이 필요한 이유는 무엇인가요?</summary><p>활성 파일, 버전 목록, 복구 기록은 서로 다른 파일이라 쓰는 순서 중간에 멈출 수 있습니다. 확정 전후를 구분하는 기록으로 어떤 상태를 복원할지 정합니다.</p></details>
+<details><summary>Windows와 WSL2의 통과 건수는 어떻게 설명하나요?</summary><p>같은 102개 항목 중 Windows는 71개를 실행해 통과했고 POSIX 전용 31개를 건너뛰었습니다. WSL2에서는 102개가 모두 통과했습니다.</p></details>
+</section>
+
+<section><h2>원고와 근거 링크</h2>
+<ul class="reading">
+<li><a href="originals/Notion-detail.md">Notion 상세 원고 원본</a> · 로컬 Markdown</li>
+<li><a href="originals/Notion-summary.md">Notion 메인 삽입 원고 원본</a> · 로컬 Markdown</li>
+<li><a href="https://app.notion.com/p/43f3062ddc5c818fbcc8d6c0c695a88b">Notion 도서관 상세 페이지</a> · 계정 권한이 필요할 수 있습니다.</li>
+</ul></section>
+
+</main></body></html>

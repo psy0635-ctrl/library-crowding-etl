@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도서관 혼잡도 안내 서비스 | 도서관 혼잡도 안내 서비스</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav aria-label="문서 이동"><a href="START-HERE.html" aria-current="page">프로젝트 안내</a><a href="technical-case.html">기술 사례와 검증</a><a href="career-notes.html">포트폴리오 원고와 면접</a></nav></header>
+<main><section class="intro"><h1>도서관 혼잡도 안내 서비스</h1><p>과거 출입 기록을 바탕으로 방문자가 참고할 혼잡도 정보를 제공하는 팀 프로젝트입니다.</p></section>
+
+<section><h2>어떤 문제를 해결했나요?</h2>
+<p>도서관의 출입 집계는 Excel 파일로 들어옵니다. 서비스에서 시간대별 정보를 보여주려면 표의 형식을 맞추고, 빠진 값이나 잘못된 수치를 찾아낸 다음, 서버가 읽는 JSON 파일로 변환해야 합니다. 이 과정에서 오류가 나거나 갱신이 멈춰도 기존의 정상 데이터를 보호해야 했습니다.</p>
+<ol class="flow" aria-label="데이터 처리 흐름"><li>출입 집계 Excel</li><li>형식 통일과 검증</li><li>공용 JSON 갱신</li><li>방문 참고 정보 조회</li></ol>
+<p class="note"><strong>ETL</strong>은 데이터를 읽고, 사용하기 좋은 형식으로 바꾸고, 필요한 곳에 저장하는 과정입니다. <strong>롤백</strong>은 새 데이터에 문제가 있을 때 보관한 정상 버전을 다시 활성화하는 작업입니다.</p></section>
+
+<section><h2>박수용의 담당 범위</h2>
+<div class="cards">
+<article><h3>Excel 검증과 JSON 갱신</h3><p>필수 열, 날짜, 출입구, 집계 수치, 중복을 검사했습니다. 날짜와 출입구를 묶어 갱신하고, 집계가 끝난 데이터가 일부만 들어온 값으로 덮이지 않도록 했습니다.</p><a href="https://github.com/kangseok0427/library-congestion-service/pull/4">개인 PR #4</a></article>
+<article><h3>정상 버전 보관과 복구</h3><p>로컬 서버에서 검증된 JSON 버전을 최대 4개 등록해 관리했습니다. 파일 잠금과 복구 기록을 사용해 갱신 중단 후 상태를 복원하고, 필요한 경우 보관한 버전으로 롤백할 수 있게 했습니다.</p><a href="https://github.com/kangseok0427/library-congestion-service/pull/20">개인 PR #20</a></article>
+<article><h3>Windows 업로더 도입과 제거</h3><p>Excel을 변환하고 JSON을 검사하는 설치형 도구를 만들었습니다. 제출 흐름은 모의 전송으로 확인했습니다. 운영 방식이 관리자 웹으로 바뀌면서 설치형 도구를 제거하고 공용 ETL을 유지했습니다.</p><a href="https://github.com/kangseok0427/library-congestion-service/pull/8">개인 PR #8</a> · <a href="https://github.com/kangseok0427/library-congestion-service/pull/21">개인 PR #21</a></article>
+</div>
+<p><strong>팀 범위</strong>에는 FastAPI 서비스, 인증과 관리자 웹, 최종 클라우드 저장·조회 통합이 포함됩니다. 개인 담당은 위 네 PR에서 확인할 수 있습니다. 코드 분석, 구현 보조, 테스트·검증, 문서 작성에 AI 도구의 도움을 받았습니다.</p></section>
+
+<section><h2>이 ZIP에서 읽을 자료</h2>
+<ul class="reading"><li><a href="technical-case.html">기술 사례와 검증</a>에서 부분 데이터 차단과 갱신 중단 시 복구 과정을 예시로 읽을 수 있습니다.</li>
+<li><a href="career-notes.html">포트폴리오 원고와 면접</a>에 요약 문구, 30초 소개, 연습 질문, 편집용 원본 파일을 모았습니다.</li></ul>
+</section>
+
+</main></body></html>

@@ -1,0 +1,33 @@
+:root { color-scheme: light; font: 17px/1.72 "Malgun Gothic", "맑은 고딕", system-ui, sans-serif; color: #172b2b; background: #f5f8f5; }
+* { box-sizing: border-box; }
+body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+header { background: #123832; }
+nav, main { max-width: 920px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 44px); }
+nav { display: flex; flex-wrap: wrap; gap: 4px 12px; padding-block: 12px; }
+nav a { color: #fff; border-radius: 6px; padding: 7px 10px; font-size: .88rem; }
+nav a[aria-current] { background: #dceee2; color: #123832; font-weight: bold; }
+a { color: #145b4b; text-underline-offset: .19em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #ae5c27; outline-offset: 3px; }
+main { padding-bottom: 48px; }
+.intro { padding: 33px 0 27px; border: 0; }
+.intro p { margin-block: 9px 0; max-width: 43em; color: #3c5550; font-size: 1.1rem; }
+h1, h2, h3 { line-height: 1.35; margin: 0; letter-spacing: -.035em; }
+h1 { font-size: clamp(1.95rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.28rem, 3vw, 1.62rem); }
+h3 { font-size: 1.05rem; }
+section { padding: 23px 0; border-top: 1px solid #c7d8cf; }
+p, ul, ol { margin-block: 12px 0; }
+li + li { margin-top: 8px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-block: 15px; }
+article, details { background: white; border: 1px solid #c7d8cf; border-radius: 8px; padding: 14px; }
+article p { margin-block: 8px 11px; }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 6px 10px; padding: 10px 15px 10px 38px; background: #e4efe7; border-radius: 8px; }
+.flow li { margin: 0; padding: 3px; font-weight: bold; }
+.note, blockquote { margin: 14px 0 0; padding: 12px 15px; border-left: 4px solid #428775; background: #e9f2eb; }
+table { width: 100%; margin-top: 14px; border-collapse: collapse; background: #fff; font-size: .91rem; }
+caption { text-align: left; font-weight: bold; padding-bottom: 5px; }
+th, td { padding: 9px 7px; border: 1px solid #c7d8cf; text-align: center; }
+thead, tbody th { background: #e4efe7; }
+details { margin-top: 9px; }
+summary { cursor: pointer; font-weight: bold; }
+@media (max-width: 480px) { :root { font-size: 16px; } nav { gap: 3px; padding-inline: 8px; } nav a { padding-inline: 7px; } }
