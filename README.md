@@ -30,7 +30,7 @@
 
 | 대상 | 결과 | 근거와 범위 |
 | --- | --- | --- |
-| 초기 ETL · 당시 Excel 변환 | **1,836행 → 29,376 records** | 날짜·출입구별 1행을 16개 시간대 레코드로 변환한 과거 집계. [초기 ETL 기록](https://github.com/psy0635-ctrl/library-crowding-etl/blob/4f83434272cccf52bbb1a603efcc20a857037f92/README.md#초기-개발-당시-실제-파일로-확인한-사항) |
+| 초기 ETL · 당시 Excel 변환 | **1,836행 → 29,376 records** | 날짜·출입구별 1행을 16개 시간대 레코드로 변환한 과거 집계. [초기 ETL 기록](https://github.com/psy0635-ctrl/library-crowding-etl/blob/4f83434272cccf52bbb1a603efcc20a857037f92/README.md#실제-파일에서-확인한-사항) |
 | 초기 ETL · 품질 검사 | **합계 불일치 경고 3,626건** | IN 1,815건 + OUT 1,811건의 경고 이벤트. 변환 중 원본값을 유지했습니다. |
 | #20 · 2026-12-22 합성 재현 | **Windows NTFS 71 PASS / 31 예상 POSIX SKIP** · **Ubuntu WSL2 ext4 102 PASS** | [#20 고정 소스](https://github.com/kangseok0427/library-congestion-service/tree/928a337bfa2e9f84549df876156f931033bdfc75)의 기존 테스트 6개 파일에서 같은 102개 노드를 두 환경에서 검증했습니다. |
 
